@@ -1,6 +1,6 @@
 import { HERO_CONTENT } from "../constants";
 import profilePic from "../assets/hero-pic.jpg";
-import CV from "../assets/cv.pdf";
+import CV from "../assets/Raushan_Saluja_PM_Resume_Edited.pdf";
 import { motion } from "motion/react";
 
 const container = (delay) => ({
@@ -14,7 +14,7 @@ const container = (delay) => ({
 
 const Hero = () => {
 	return (
-		<div id="hero" className="border-b border-neutral-900 pb-4 lg:mb-35">
+		<div id="hero" className="border-b border-neutral-900 pb-4 lg:mb-20">
 			<div className="flex flex-wrap">
 				<div className="w-full lg:w-1/2">
 					<div className="flex flex-col items-center lg:items-start">
@@ -22,7 +22,7 @@ const Hero = () => {
 							variants={container(0.3)}
 							initial="hidden"
 							animate="visible"
-							className="pb-16 text-6xl font-medium tracking-normal lg:mt-16 lg:text-8xl ">
+							className="pb-6 text-6xl font-medium tracking-normal lg:mt-16 lg:text-8xl ">
 							Raushan Saluja
 						</motion.h1>
 						<motion.span
@@ -30,7 +30,7 @@ const Hero = () => {
 							initial="hidden"
 							animate="visible"
 							className="bg-gradient-to-r from-rose-600 to-violet-900 bg-clip-text text-transparent text-4xl font-bold lg:text-5xl">
-							Frontend Developer
+							Aspiring Product Manager
 						</motion.span>
 						<motion.p
 							variants={container(1)}
@@ -71,7 +71,7 @@ const Hero = () => {
 							transition={{ duration: 1, delay: 1.3 }}
 							src={profilePic}
 							alt="profile"
-							className="rounded-2xl mb-20"
+							className="rounded-2xl mb-8"
 						/>
 					</div>
 				</div>
