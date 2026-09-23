@@ -1,6 +1,7 @@
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
+import Experience from "./components/Experience";
 import Technologies from "./components/Technologies";
 import Projects from "./components/Projects";
 import Certifications from "./components/Certifications";
@@ -16,9 +17,10 @@ const App = () => {
 				<Navbar />
 				<Hero />
 				<About />
+				<Experience />
 				<Technologies />
-				<Certifications />
 				<Projects />
+				<Certifications />
 				<ContactUs />
 			</div>
 		</div>
@@ -26,5 +28,3 @@ const App = () => {
 };
 
 export default App;
-
-
