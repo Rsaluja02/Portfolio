@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xeliport Dashboard Redesign</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f7f5f2;
+            --blue: #2563eb;
+            --green: #0f8f5c;
+            --amber: #a15c07;
+            --red: #c62828;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --border: #e5e7eb;
+            --card-bg: #ffffff;
+            --sidebar-w: 250px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 0.5px;
+        }
+
+        .mono {
+            font-family: 'DM Mono', monospace;
+        }
+
+        /* Layout */
+        .sidebar {
+            width: var(--sidebar-w);
+            background: var(--card-bg);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            padding: 1.5rem;
+        }
+
+        .logo {
+            font-size: 2rem;
+            color: var(--blue);
+            margin-bottom: 2rem;
+            font-family: 'Bebas Neue', sans-serif;
+        }
+
+        .nav-item {
+            padding: 0.75rem 1rem;
+            margin-bottom: 0.5rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        
+        .nav-item:hover {
+            background-color: #f3f4f6;
+        }
+
+        .nav-item.active {
+            background-color: #eff6ff;
+            color: var(--blue);
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .view-section {
+            display: none;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .view-section.active {
+            display: block;
+        }
+
+        .header {
+            margin-bottom: 2rem;
+        }
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .header p {
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* Dashboard Overview */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .health-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 0.5rem;
+        }
+        .health-good { background-color: var(--green); }
+        .health-warn { background-color: var(--amber); }
+        .health-poor { background-color: var(--red); }
+
+        .layer-title {
+            display: flex;
+            align-items: center;
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .recommended-badge {
+            display: inline-block;
+            background: #eff6ff;
+            color: var(--blue);
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Wizard */
+        .wizard-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .step-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        .step-indicator::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--border);
+            z-index: 1;
+            transform: translateY(-50%);
+        }
+        .step-dot {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--text-muted);
+            z-index: 2;
+        }
+        .step-dot.active { 
+            border-color: var(--blue);
+            color: var(--blue);
+        }
+        .step-dot.completed { 
+            background: var(--blue);
+            border-color: var(--blue);
+            color: white;
+        }
+
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            font-family: 'Inter', sans-serif;
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+        }
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s;
+        }
+        .btn-primary {
+            background: var(--blue);
+            color: white;
+        }
+        .btn-primary:hover {
+            background: #1d4ed8;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-main);
+        }
+        .btn-outline:hover {
+            background: #f9fafb;
+        }
+        .wizard-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+        .text-muted { color: var(--text-muted); }
+        .text-sm { font-size: 0.875rem; }
+
+        /* Operators Table */
+        .operators-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card-bg);
+            border-radius: 0.75rem;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+        .operators-table th, .operators-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+        .operators-table th {
+            background: #f9fafb;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-size: 0.75rem;
+        }
+        .operators-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .gated-out {
+            opacity: 0.6;
+            background: #f9fafb;
+        }
+        
+        .metric-cell {
+            display: flex;
+            flex-direction: column;
+        }
+        .metric-val {
+            font-weight: 600;
+            font-family: 'DM Mono', monospace;
+            font-size: 1.1rem;
+        }
+        .metric-val.good { color: var(--green); }
+        .metric-val.warn { color: var(--amber); }
+        .metric-val.poor { color: var(--red); }
+        
+        .metric-context {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+        
+        /* Stack Summary */
+        .stack-panel {
+            display: flex;
+            gap: 2rem;
+        }
+        .stack-list {
+            flex: 2;
+        }
+        .stack-summary {
+            flex: 1;
+        }
+        .stack-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.25rem;
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+            background: var(--card-bg);
+        }
+        
+        /* Tooltip */
+        .tooltip {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            cursor: help;
+        }
+        .tooltip::after {
+            content: 'ⓘ';
+            font-size: 0.75rem;
+            margin-left: 0.25rem;
+            color: var(--blue);
+        }
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 220px;
+            background-color: #1f2937;
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 0.5rem;
+            position: absolute;
+            z-index: 10;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -110px;
+            opacity: 0;
+            transition: opacity 0.2s;
+            font-size: 0.75rem;
+            font-weight: normal;
+            font-family: 'Inter', sans-serif;
+            text-transform: none;
+        }
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h1 class="logo">XELIPORT</h1>
+        <div class="nav-item active" onclick="switchView('overview', this)">1. Unified Overview</div>
+        <div class="nav-item" onclick="switchView('wizard', this)">2. Smart Brief</div>
+        <div class="nav-item" onclick="switchView('layers', this)">3 & 4. Auto-filtered Layers</div>
+        <div class="nav-item" onclick="switchView('stack', this)">5. Your Stack</div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        
+        <!-- 1. Unified Health Dashboard -->
+        <div id="overview" class="view-section active">
+            <div class="header">
+                <h1>Corridor Health: UAE</h1>
+                <p><strong>Improvement 1:</strong> Absorbs complexity by providing a single glance overview instead of 6 separate layer clicks.</p>
+            </div>
+            
+            <div class="grid-3">
+                <!-- Layer 1 -->
+                <div class="card">
+                    <h2 class="layer-title"><span class="health-indicator health-good"></span> Compliance</h2>
+                    <span class="recommended-badge">Top Rec: ClearFast UAE</span>
+                    <p class="text-sm">Clearance rate: 99.2% (Excellent)</p>
+                </div>
+                <!-- Layer 2 -->
+                <div class="card">
+                    <h2 class="layer-title"><span class="health-indicator health-warn"></span> Freight</h2>
+                    <span class="recommended-badge">Top Rec: OceanLine</span>
+                    <p class="text-sm">Delays detected in Sea freight due to port congestion.</p>
+                </div>
+                <!-- Layer 3 -->
+                <div class="card">
+                    <h2 class="layer-title"><span class="health-indicator health-good"></span> 3PL & Warehousing</h2>
+                    <span class="recommended-badge">Top Rec: BoxSpace Dubai</span>
+                    <p class="text-sm">Capacity: 75% utilized. SLA met: 98%</p>
+                </div>
+                <!-- Layer 4 -->
+                <div class="card">
+                    <h2 class="layer-title"><span class="health-indicator health-good"></span> Marketplaces</h2>
+                    <span class="recommended-badge">Top Rec: NoonBoost</span>
+                    <p class="text-sm">Integration health: 100% uptime</p>
+                </div>
+                <!-- Layer 5 -->
+                <div class="card">
+                    <h2 class="layer-title"><span class="health-indicator health-poor"></span> Retail & B2B</h2>
+                    <span class="recommended-badge" style="background:#fee2e2; color:var(--red);">Action Needed</span>
+                    <p class="text-sm">No matching partners for current category.</p>
+                </div>
+                <!-- Layer 6 -->
+                <div class="card">
+                    <h2 class="layer-title"><span class="health-indicator health-good"></span> Forex & Banking</h2>
+                    <span class="recommended-badge">Top Rec: FinFX</span>
+                    <p class="text-sm">Exchange rate variance: < 0.5%</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Smart Brief Wizard -->
+        <div id="wizard" class="view-section">
+            <div class="header">
+                <h1>Smart Brief Wizard</h1>
+                <p><strong>Improvement 2:</strong> Hides technical jargon (incoterms, CBM, chargeable weight) behind plain-language questions, deriving the technical details automatically.</p>
+            </div>
+            
+            <div class="wizard-container card">
+                <div class="step-indicator">
+                    <div class="step-dot active" id="dot-1">1</div>
+                    <div class="step-dot" id="dot-2">2</div>
+                    <div class="step-dot" id="dot-3">3</div>
+                </div>
+
+                <div id="step-1">
+                    <h2>What are you selling?</h2>
+                    <p class="text-muted" style="margin-bottom: 1.5rem">We'll use this to filter out operators that don't handle your products.</p>
+                    
+                    <div class="form-group">
+                        <label>Product Category</label>
+                        <select class="form-control" id="wiz-category">
+                            <option>Fashion & Apparel</option>
+                            <option selected>Electronics (Batteries Included)</option>
+                            <option>Cosmetics & Skincare</option>
+                        </select>
+                    </div>
+                    <div class="wizard-buttons">
+                        <div></div>
+                        <button class="btn btn-primary" onclick="nextStep(2)">Next: Volumes</button>
+                    </div>
+                </div>
+
+                <div id="step-2" style="display:none;">
+                    <h2>How much are you shipping?</h2>
+                    
+                    <div class="form-group">
+                        <label>Total Gross Weight (kg)</label>
+                        <input type="number" class="form-control" value="500" id="wiz-weight">
+                    </div>
+                    <div class="form-group">
+                        <label>Box Dimensions (roughly)</label>
+                        <select class="form-control">
+                            <option>Standard Pallet (120x100x150cm)</option>
+                            <option>Small Cartons</option>
+                        </select>
+                    </div>
+                    <div class="wizard-buttons">
+                        <button class="btn btn-outline" onclick="nextStep(1)">Back</button>
+                        <button class="btn btn-primary" onclick="nextStep(3)">Next: Preferences</button>
+                    </div>
+                </div>
+                
+                <div id="step-3" style="display:none;">
+                    <h2>Speed vs Cost & Setup</h2>
+                    
+                    <div class="form-group">
+                        <label>How fast do you need it there?</label>
+                        <select class="form-control" id="wiz-speed">
+                            <option>As fast as possible (Air, 3-5 days)</option>
+                            <option>Balance of cost/speed (Sea, 20-30 days)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Who handles customs duties?</label>
+                        <select class="form-control">
+                            <option>We want it fully handled (DDP)</option>
+                            <option>Buyer pays at destination (DDU)</option>
+                        </select>
+                    </div>
+                    
+                    <div style="background: #f9fafb; padding: 1rem; border-radius: 0.5rem; margin-top: 1rem; font-size: 0.875rem;">
+                        <strong>Auto-derived Technicals (Hidden from user typically):</strong><br>
+                        <span class="mono">Incoterm: DDP</span> | 
+                        <span class="mono">Mode: Air</span> | 
+                        <span class="mono">CBM: 1.8</span> |
+                        <span class="mono">Chargeable Wt: 500kg</span>
+                    </div>
+
+                    <div class="wizard-buttons">
+                        <button class="btn btn-outline" onclick="nextStep(2)">Back</button>
+                        <button class="btn btn-primary" onclick="jumpToLayers()">Generate Recommendations</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3 & 4. Auto-filtered Layers -->
+        <div id="layers" class="view-section">
+            <div class="header">
+                <h1>Freight Operators</h1>
+                <p><strong>Improvement 3:</strong> Auto-filters operators based on the brief, surfacing a "Best Fit" and greying out incompatible ones.<br><strong>Improvement 4:</strong> Contextualizes metrics with benchmarks and color-coding.</p>
+            </div>
+            
+            <div id="filter-banner" style="display:none; background: #eff6ff; border: 1px solid #bfdbfe; padding: 1rem; border-radius: 0.5rem; margin-bottom: 1.5rem; color: var(--blue);">
+                <strong>Applied Filters (from Brief):</strong> Air Freight, Handles Electronics (DG), DDP.
+            </div>
+
+            <table class="operators-table">
+                <thead>
+                    <tr>
+                        <th>Operator</th>
+                        <th>Recommendation</th>
+                        <th><span class="tooltip">TAT (Days)<span class="tooltiptext">Turnaround Time: Average days from origin pickup to destination port.</span></span></th>
+                        <th><span class="tooltip">FPR (%)<span class="tooltiptext">First Pass Rate: Percentage of shipments clearing customs without delays.</span></span></th>
+                        <th>Est. Cost/kg</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Best Fit -->
+                    <tr style="background: #f0fdf4;">
+                        <td>
+                            <strong style="font-size: 1.1rem; color:var(--text-main);">SkyLogistics Pro</strong><br>
+                            <span class="text-sm text-muted">Specializes in DG/Electronics</span>
+                        </td>
+                        <td><span class="recommended-badge" style="background: var(--green); color: white;">Best Fit</span></td>
+                        <td class="metric-cell">
+                            <span class="metric-val good">4 days</span>
+                            <span class="metric-context">vs. 6d avg</span>
+                        </td>
+                        <td class="metric-cell">
+                            <span class="metric-val good">98%</span>
+                            <span class="metric-context">vs. 92% avg</span>
+                        </td>
+                        <td class="mono">$3.20</td>
+                        <td><button class="btn btn-primary" style="padding: 0.5rem 1rem;" onclick="selectPartner(this)">Selected</button></td>
+                    </tr>
+                    <!-- Alternate -->
+                    <tr>
+                        <td>
+                            <strong style="font-size: 1.1rem; color:var(--text-main);">AeroFreight UAE</strong>
+                        </td>
+                        <td><span style="color: var(--amber); font-size: 0.85rem; font-weight:bold;">Acceptable</span></td>
+                        <td class="metric-cell">
+                            <span class="metric-val warn">6 days</span>
+                            <span class="metric-context">Average</span>
+                        </td>
+                        <td class="metric-cell">
+                            <span class="metric-val warn">91%</span>
+                            <span class="metric-context">Below avg</span>
+                        </td>
+                        <td class="mono">$2.80</td>
+                        <td><button class="btn btn-outline" style="padding: 0.5rem 1rem;" onclick="selectPartner(this)">Select</button></td>
+                    </tr>
+                    <!-- Gated Out -->
+                    <tr class="gated-out">
+                        <td>
+                            <strong style="font-size: 1.1rem; color:var(--text-main);">SeaStar Shipping</strong>
+                        </td>
+                        <td><span style="color: var(--red); font-size: 0.85rem; font-weight:bold;">Incompatible</span></td>
+                        <td class="metric-cell">
+                            <span class="metric-val">22 days</span>
+                        </td>
+                        <td class="metric-cell">
+                            <span class="metric-val">95%</span>
+                        </td>
+                        <td class="mono">$0.80</td>
+                        <td><span class="text-sm" style="color: var(--red);">Reason: Sea-freight only</span></td>
+                    </tr>
+                     <!-- Gated Out 2 -->
+                     <tr class="gated-out">
+                        <td>
+                            <strong style="font-size: 1.1rem; color:var(--text-main);">FastTrack Courier</strong>
+                        </td>
+                        <td><span style="color: var(--red); font-size: 0.85rem; font-weight:bold;">Incompatible</span></td>
+                        <td class="metric-cell">
+                            <span class="metric-val">3 days</span>
+                        </td>
+                        <td class="metric-cell">
+                            <span class="metric-val">99%</span>
+                        </td>
+                        <td class="mono">$5.10</td>
+                        <td><span class="text-sm" style="color: var(--red);">Reason: Rejects Batteries</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 5. Cross-layer Bundle View -->
+        <div id="stack" class="view-section">
+            <div class="header">
+                <h1>Your Stack Summary</h1>
+                <p><strong>Improvement 5:</strong> Combines separate layer decisions into one holistic cost and timeline summary, highlighting gaps.</p>
+            </div>
+            
+            <div class="stack-panel">
+                <div class="stack-list">
+                    <div class="stack-item">
+                        <div>
+                            <span class="text-sm text-muted">1. Compliance</span>
+                            <h3 style="margin-top:0.25rem;">ClearFast UAE</h3>
+                        </div>
+                        <div class="mono" style="text-align:right;">$150 flat<br><span class="text-muted text-sm" style="font-family:'Inter',sans-serif">1 day</span></div>
+                    </div>
+                    <div class="stack-item" style="border-left: 4px solid var(--blue);">
+                        <div>
+                            <span class="text-sm text-muted">2. Shipping/Freight</span>
+                            <h3 style="margin-top:0.25rem;">SkyLogistics Pro</h3>
+                        </div>
+                        <div class="mono" style="text-align:right;">$1,600<br><span class="text-muted text-sm" style="font-family:'Inter',sans-serif">4 days</span></div>
+                    </div>
+                    <div class="stack-item">
+                        <div>
+                            <span class="text-sm text-muted">3. 3PL & Warehouse</span>
+                            <h3 style="margin-top:0.25rem;">BoxSpace Dubai</h3>
+                        </div>
+                        <div class="mono" style="text-align:right;">$0.45/unit<br><span class="text-muted text-sm" style="font-family:'Inter',sans-serif">In-country</span></div>
+                    </div>
+                    <!-- Gap warning -->
+                    <div class="stack-item" style="background: #fffbeb; border-left: 4px solid var(--amber);">
+                        <div>
+                            <span class="text-sm text-muted">4. Marketplace Enablement</span>
+                            <h3 style="margin-top:0.25rem; color: var(--amber);">[Gap] No partner selected</h3>
+                        </div>
+                        <div>
+                            <button class="btn btn-outline" style="padding: 0.5rem; background:white;">Browse Partners</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="stack-summary card">
+                    <h2 style="margin-bottom: 1.5rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem;">Estimated Totals</h2>
+                    
+                    <div style="display:flex; justify-content:space-between; margin-bottom: 1rem;">
+                        <span style="color: var(--text-muted);">Total Landed Cost:</span>
+                        <strong class="mono" style="font-size: 1.25rem;">~$2,050</strong>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; margin-bottom: 1rem;">
+                        <span style="color: var(--text-muted);">Per Unit (est 500 units):</span>
+                        <strong class="mono">$4.10 / unit</strong>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; margin-bottom: 1.5rem;">
+                        <span style="color: var(--text-muted);">End-to-End Timeline:</span>
+                        <strong class="mono text-main" style="font-size: 1.1rem;">5 - 7 Days</strong>
+                    </div>
+                    
+                    <button class="btn btn-primary" style="width: 100%; font-size: 1.1rem;">Finalize Stack</button>
+                    <p class="text-sm text-muted" style="margin-top: 1rem; text-align:center;">Prices are estimates based on your brief parameters.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        function switchView(viewId, navElement) {
+            // Update Nav
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            if(navElement) {
+                navElement.classList.add('active');
+            } else {
+                // Find matching nav element
+                document.querySelectorAll('.nav-item').forEach(el => {
+                    if(el.getAttribute('onclick').includes(viewId)) {
+                        el.classList.add('active');
+                    }
+                });
+            }
+
+            // Update View
+            document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+            document.getElementById(viewId).classList.add('active');
+        }
+
+        function nextStep(step) {
+            document.getElementById('step-1').style.display = 'none';
+            document.getElementById('step-2').style.display = 'none';
+            document.getElementById('step-3').style.display = 'none';
+            
+            document.getElementById('step-' + step).style.display = 'block';
+
+            document.querySelectorAll('.step-dot').forEach(el => {
+                el.classList.remove('active');
+                el.classList.remove('completed');
+            });
+
+            for(let i=1; i<step; i++) {
+                document.getElementById('dot-' + i).classList.add('completed');
+            }
+            document.getElementById('dot-' + step).classList.add('active');
+        }
+
+        function jumpToLayers() {
+            document.getElementById('filter-banner').style.display = 'block';
+            switchView('layers');
+        }
+        
+        function selectPartner(btn) {
+            document.querySelectorAll('.operators-table .btn').forEach(b => {
+                b.className = 'btn btn-outline';
+                b.innerText = 'Select';
+            });
+            btn.className = 'btn btn-primary';
+            btn.innerText = 'Selected';
+        }
+    </script>
+</body>
+</html>
