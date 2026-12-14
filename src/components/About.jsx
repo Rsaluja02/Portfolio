@@ -1,42 +1,81 @@
+import { useState } from "react";
 import { ABOUT_TEXT } from "../constants";
 import aboutPic from "../assets/about-pic.jpg";
-import { motion } from "motion/react";
+
+const OFF_CLOCK_NOTES = {
+	cooking: "Cooking teaches mise en place, parallelizing prep, and tasting before you ship.",
+	baking: "Baking is pure systems discipline — 5g off in hydration changes the entire outcome.",
+	hospitality: "ITC Maurya 24/7 F&B and front-desk ops trained me to spot unspoken user friction fast.",
+};
 
 const About = () => {
-	return (
-		<div className="border-b border-neutral-800 pb-4">
-			<h2 className="my-20 text-center text-5xl"> About Me </h2>
+	const [activeNote, setActiveNote] = useState("cooking");
 
-			<div className="flex flex-wrap justify-end gap-5 lg:flex-end">
-				<motion.div
-					whileInView={{ opacity: 1, x: 0 }}
-					initial={{ opacity: 0, x: -100 }}
-					transition={{ duration: 0.7 }}
-					className="w-full gap-10 lg:w-1/3 lg:p-7 mb-10 ">
-					<div className="flex justify-center items-center ">
-						<img src={aboutPic} alt="profile" className="rounded-2xl" />
+	return (
+		<section id="about" aria-labelledby="about-heading" className="py-20">
+			<h2 id="about-heading" className="mb-10 text-3xl md:text-4xl font-bold tracking-tight">
+				About<span className="square-dot" aria-hidden="true" />
+			</h2>
+
+			<div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+				<div className="lg:col-span-4">
+					<div className="crop-frame max-w-[300px] shadow-[var(--shadow-tinted)]">
+						<img
+							src={aboutPic}
+							alt="Raushan Saluja casual portrait"
+							loading="lazy"
+							decoding="async"
+							className="w-full aspect-[4/5] object-cover"
+						/>
 					</div>
-				</motion.div>
-				<div className="w-full lg:w-1/2">
-					<div className="flex justify-end lg:justify-start">
-						<motion.p
-							whileInView={{ opacity: 1, x: 0 }}
-							initial={{ opacity: 0, x: 100 }}
-							transition={{ duration: 0.7 }}
-							className="my-5 items-end max-w-xl px-6 text-2xl">
-							{ABOUT_TEXT}
-						</motion.p>
-					</div>
-					<div className="flex items-end  w-1/2 ">
-						<a
-							href="#projects"
-							className="text-center my-5 mx-4 btn bg-gradient-to-r from-rose-600 to-violet-900 text-l font-bold rounded-full border-none px-5 py-5 hover:shadow-lg hover:scale-105 transition-all duration-300 ease-in-out">
-							View My Projects!
-						</a>
+				</div>
+
+				<div className="lg:col-span-8 space-y-6">
+					<p className="text-base md:text-lg leading-relaxed text-[var(--muted)]">
+						{ABOUT_TEXT}
+					</p>
+
+					<div className="bg-[var(--surface)] p-6 shadow-[var(--shadow-tinted)]">
+						<p className="text-sm md:text-base font-medium leading-relaxed text-[var(--text)]">
+							Outside work, I spend time{" "}
+							<button
+								type="button"
+								aria-pressed={activeNote === "cooking"}
+								onClick={() => setActiveNote("cooking")}
+								className={`whitespace-nowrap font-semibold border-b-2 border-dotted pb-0.5 transition-colors ${
+									activeNote === "cooking" ? "border-[var(--accent)]" : "border-[var(--muted)] text-[var(--muted)] hover:text-[var(--text)]"
+								}`}>
+								cooking
+							</button>
+							,{" "}
+							<button
+								type="button"
+								aria-pressed={activeNote === "baking"}
+								onClick={() => setActiveNote("baking")}
+								className={`whitespace-nowrap font-semibold border-b-2 border-dotted pb-0.5 transition-colors ${
+									activeNote === "baking" ? "border-[var(--accent)]" : "border-[var(--muted)] text-[var(--muted)] hover:text-[var(--text)]"
+								}`}>
+								baking
+							</button>
+							, and applying systems thinking from{" "}
+							<button
+								type="button"
+								aria-pressed={activeNote === "hospitality"}
+								onClick={() => setActiveNote("hospitality")}
+								className={`whitespace-nowrap font-semibold border-b-2 border-dotted pb-0.5 transition-colors ${
+									activeNote === "hospitality" ? "border-[var(--accent)]" : "border-[var(--muted)] text-[var(--muted)] hover:text-[var(--text)]"
+								}`}>
+								hospitality
+							</button>
+							.
+						</p>
+						<p aria-live="polite" className="mt-3 font-mono-label text-xs text-[var(--muted)]">
+							&gt; {OFF_CLOCK_NOTES[activeNote]}
+						</p>
 					</div>
 				</div>
 			</div>
-		</div>
+		</section>
 	);
 };
 

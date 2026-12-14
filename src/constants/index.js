@@ -1,22 +1,21 @@
 import project1 from "../assets/restaraunt.png";
 import project2 from "../assets/weather.png";
-import project3 from "../assets/portfolio.png";
 import project4 from "../assets/samudash.gif";
 import projectAeo from "../assets/aeo-tracker.jpg";
 import caseStudyPrd from "../assets/prd-cover.png";
 
-export const HERO_CONTENT = `A client-facing professional turning customer data, market research, and user feedback into structured, actionable insights — combining hands-on B2B GTM experience with self-taught technical grounding.`;
+export const HERO_CONTENT = `Growth & Business Analyst who helped build the Sales & Growth team from the ground up at an early-stage B2B AI company, establishing GTM processes, outbound engines, and analytics from scratch. Backed by Python, a CSPO certification, and a hospitality background that sharpened customer-first decision-making under pressure.`;
 
-export const ABOUT_TEXT = `I'm a Product Management-focused professional with hands-on experience in client success, GTM strategy, and requirements gathering at a B2B AI company. I've built ICP frameworks, led market research, and translated customer feedback into structured briefs used by product and engineering teams. My background is a little unconventional — a hospitality degree, not a business or CS one — but it's given me a strong customer-first instinct that pairs well with self-taught technical skills in Python and SQL. I am a Certified Scrum Product Owner (CSPO) and look to grow into Product Management roles where I can turn ambiguity into structure.`;
+export const ABOUT_TEXT = `I'm a Growth & Business Analyst with hands-on experience in 0-to-1 GTM strategy, enterprise search QA, and requirements gathering at a B2B AI company. I've built ICP frameworks, led market research across e-commerce, fintech, and biotech, and translated client pain points into sprint-ready briefs. My B.Sc. in Hospitality from IHM Pusa (81%, First Division) gave me a strong customer-first instinct that pairs with Python, REST APIs, and my Certified Scrum Product Owner (CSPO) grounding.`;
 
 export const EXPERIENCES = [
 	{
 		year: "Sep 2025 – Present",
-		role: "Business & Product Analyst — B2B AI Sales",
+		role: "Sales, Growth and Business Analysis",
 		company: "KnowDis AI & MoleculeAI",
 		description:
-			"One of three founding members of the Sales & Marketing function, building GTM processes and ICP frameworks from scratch (vetted 3000+ prospects, leading to 20 client demos). Gathered and prioritized customer requirements across 2 AI products, conducting QA testing across 4-5 enterprise search clients (flagging ~40 issues/company) and translating findings into sprint-ready user stories and acceptance criteria for engineering and data science teams.",
-		technologies: ["Product Requirements", "GTM Strategy", "User Stories", "QA Audits", "B2B AI", "Jira"]
+			"Helped start and scale the Sales & Growth team from 0-to-1 across e-commerce, fintech, and biotech verticals — vetting 3,000+ accounts into 20 qualified enterprise demos and initiating 50+ executive conversations (30+ leads) at industry events. Executed hands-on QA audits on search and NLP workflows across 4–5 enterprise clients (~40 issues/company; ~160–200 defects), unblocking enterprise deals and translating feedback into roadmap features.",
+		technologies: ["0-to-1 GTM", "ICP Frameworks", "Enterprise Search QA", "PRDs & User Stories", "B2B AI", "Jira"]
 	},
 	{
 		year: "Dec 2024 – Jun 2025",
@@ -125,5 +124,47 @@ export const CERTIFICATIONS = [
 		title: "Advanced React",
 		issuer: "Meta",
 		date: "May 2024"
+	}
+];
+
+export const TESTIMONIALS = [
+	{
+		name: "Somraj Bhattacharjee",
+		role: "Senior Manager-Marketing, Business Strategy and Research -Vehant Technologies",
+		relationship: "Managed Raushan directly",
+		date: "August 3, 2026",
+		linkedin: "https://www.linkedin.com/in/somraj-bhattacharjee/",
+		quote:
+			"Raushan worked with me at Knowdis Datascience LLP. He is an articulate, calm, and excellent professional who excelled in every task and role assigned to him. His acumen in Marketing and Sales will get him places, and I am sure that he will only improve as he progresses in his career."
+	},
+	{
+		name: "Manvi Deshwal",
+		role: "Marketing Manager at BusinessOnBot",
+		relationship: "Worked with Raushan on the same team",
+		date: "October 26, 2026",
+		linkedin: "https://www.linkedin.com/in/manvi-deshwal/",
+		quote:
+			"I've had a great experience working with Raushan. He is a dedicated and supportive colleague who brings a positive attitude to the team. His willingness to learn, collaborate, and take initiative makes him a valuable part of the team."
+	}
+];
+
+export const PERSONAL_GALLERY = [
+	{
+		title: "From the Kitchen",
+		category: "Cooking",
+		note: "Mise en place, timing, and tasting as you ship — systems thinking on a stove.",
+		image: null
+	},
+	{
+		title: "Small-Batch Baking",
+		category: "Baking",
+		note: "Precision and iteration — where 5g off in hydration changes the entire outcome.",
+		image: null
+	},
+	{
+		title: "Hospitality Roots",
+		category: "ITC Maurya · IHM Pusa",
+		note: "Where customer-first instinct and calm execution under pressure started.",
+		image: null
 	}
 ];

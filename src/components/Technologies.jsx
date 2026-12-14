@@ -1,102 +1,72 @@
-import { RiReactjsLine } from "react-icons/ri";
-import { RiJavascriptFill } from "react-icons/ri";
+import { RiReactjsLine, RiJavascriptFill } from "react-icons/ri";
 import { BiLogoPython } from "react-icons/bi";
-import { FaDatabase } from "react-icons/fa"; // For SQL
-import { motion } from "motion/react";
+import { FaDatabase } from "react-icons/fa";
 import { PRODUCT_SKILLS } from "../constants";
+
+const TECH_ITEMS = [
+	{ name: "Python", Icon: BiLogoPython },
+	{ name: "REST APIs", Icon: FaDatabase },
+	{ name: "React", Icon: RiReactjsLine },
+	{ name: "JavaScript", Icon: RiJavascriptFill },
+	{ name: "Figma", Icon: null },
+	{ name: "Jira", Icon: null },
+	{ name: "Lovable / Claude Code", Icon: null },
+	{ name: "RICE Prioritization", Icon: null },
+];
 
 const Technologies = () => {
 	return (
-		<div className="border-b border-neutral-800 pb-24">
-			{/* ── Product Skills ── */}
-			<motion.h2
-				whileInView={{ opacity: 1, y: 0 }}
-				initial={{ opacity: 0, y: -100 }}
-				transition={{ duration: 1.5 }}
-				className="my-20 text-center text-4xl">
-				Product Skills
-			</motion.h2>
-			<motion.div
-				whileInView={{ opacity: 1, x: 0 }}
-				initial={{ opacity: 0, x: -200 }}
-				transition={{ duration: 1.5 }}
-				className="flex flex-wrap items-center justify-center gap-3 mb-16 max-w-4xl mx-auto">
-				{PRODUCT_SKILLS.map((skill, index) => (
-					<motion.span
-						key={index}
-						initial={{ opacity: 0, scale: 0.8 }}
-						whileInView={{ opacity: 1, scale: 1 }}
-						transition={{ duration: 0.4, delay: index * 0.1 }}
-						whileHover={{ scale: 1.1 }}
-						className="rounded-full border-2 border-purple-700/50 bg-purple-900/20 px-5 py-2.5 text-sm font-semibold text-purple-300 backdrop-blur-sm hover:border-purple-500 hover:bg-purple-800/30 transition-colors duration-300">
-						{skill}
-					</motion.span>
-				))}
-			</motion.div>
+		<section id="skills" aria-labelledby="skills-heading" className="py-20 overflow-x-clip">
+			<div className="flex flex-wrap items-baseline justify-between gap-4 mb-10">
+				<h2 id="skills-heading" className="text-3xl md:text-4xl font-bold tracking-tight">
+					Capabilities<span className="square-dot" aria-hidden="true" />
+				</h2>
+				<span className="font-mono-label text-xs text-[var(--muted)]">
+					PRODUCT STRATEGY · TECHNICAL FLUENCY
+				</span>
+			</div>
 
-			{/* ── Technical Skills ── */}
-			<motion.h2
-				whileInView={{ opacity: 1, y: 0 }}
-				initial={{ opacity: 0, y: -100 }}
-				transition={{ duration: 2 }}
-				className="my-12 text-center text-2xl text-neutral-400">
-				Technical Skills
-			</motion.h2>
-			<motion.div
-				whileInView={{ opacity: 1, x: 0 }}
-				initial={{ opacity: 0, x: -200 }}
-				transition={{ duration: 2 }}
-				className="flex flex-wrap items-center justify-center gap-4">
-				<motion.div
-					initial={{ y: -10 }}
-					animate={{ y: [10, -10] }}
-					transition={{
-						duration: 3,
-						ease: "linear",
-						repeat: Infinity,
-						repeatType: "reverse",
-					}}
-					className="rounded-2xl border-4 border-neutral-800 p-4">
-					<RiReactjsLine className="text-7xl text-cyan-400" />
-				</motion.div>
-				<motion.div
-					initial={{ y: -10 }}
-					animate={{ y: [10, -10] }}
-					transition={{
-						duration: 1.5,
-						ease: "linear",
-						repeat: Infinity,
-						repeatType: "reverse",
-					}}
-					className="rounded-2xl border-4 border-neutral-800 p-4">
-					<RiJavascriptFill className="text-7xl text-yellow-400" />
-				</motion.div>
-				<motion.div
-					initial={{ y: -10 }}
-					animate={{ y: [10, -10] }}
-					transition={{
-						duration: 1,
-						ease: "linear",
-						repeat: Infinity,
-						repeatType: "reverse",
-					}}
-					className="rounded-2xl border-4 border-neutral-800 p-4">
-					<BiLogoPython className="text-7xl text-green-400" />
-				</motion.div>
-				<motion.div
-					initial={{ y: -10 }}
-					animate={{ y: [10, -10] }}
-					transition={{
-						duration: 4,
-						ease: "linear",
-						repeat: Infinity,
-						repeatType: "reverse",
-					}}
-					className="rounded-2xl border-4 border-neutral-800 p-4">
-					<FaDatabase className="text-7xl text-blue-400" />
-				</motion.div>
-			</motion.div>
-		</div >
+			{/* Tilted 2-row marquee carousel with eased fade mask */}
+			<div className="marquee-wrap overflow-hidden -rotate-1 py-4 space-y-4 eased-fade-mask">
+				<div className="animate-marquee-left gap-3">
+					{PRODUCT_SKILLS.map((skill, idx) => (
+						<span
+							key={`p-${idx}`}
+							className="shrink-0 border border-[var(--border)] bg-[var(--surface)] px-5 py-2.5 text-sm font-medium text-[var(--text)]">
+							{skill}
+						</span>
+					))}
+					{PRODUCT_SKILLS.map((skill, idx) => (
+						<span
+							key={`p-dup-${idx}`}
+							aria-hidden="true"
+							className="shrink-0 border border-[var(--border)] bg-[var(--surface)] px-5 py-2.5 text-sm font-medium text-[var(--text)]">
+							{skill}
+						</span>
+					))}
+				</div>
+
+				<div className="animate-marquee-right gap-3">
+					{TECH_ITEMS.map(({ name, Icon }, idx) => (
+						<span
+							key={`t-${idx}`}
+							className="shrink-0 inline-flex items-center gap-2.5 border border-[var(--border)] bg-[var(--surface-alt)] px-5 py-2.5 font-mono-label text-xs text-[var(--text)]">
+							{Icon && <Icon aria-hidden="true" className="text-base text-[var(--muted)]" />}
+							{name}
+						</span>
+					))}
+					{TECH_ITEMS.map(({ name, Icon }, idx) => (
+						<span
+							key={`t-dup-${idx}`}
+							aria-hidden="true"
+							className="shrink-0 inline-flex items-center gap-2.5 border border-[var(--border)] bg-[var(--surface-alt)] px-5 py-2.5 font-mono-label text-xs text-[var(--text)]">
+							{Icon && <Icon aria-hidden="true" className="text-base text-[var(--muted)]" />}
+							{name}
+						</span>
+					))}
+				</div>
+			</div>
+		</section>
 	);
 };
 

@@ -1,9 +1,190 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* Single-hue cool slate-cobalt design system */
 :root {
-  font-family: "Inter", sans-serif;
+  --bg: #0b0d12;
+  --surface: #121620;
+  --surface-alt: #181e2c;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --accent: #60a5fa;
+  --accent-soft: rgba(96, 165, 250, 0.16);
+  --border: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(148, 163, 184, 0.34);
+  --keycap-bg: #f1f5f9;
+  --keycap-text: #0b0d12;
+  --shadow-tinted: 0 12px 32px -12px rgba(37, 99, 235, 0.22);
+  font-family: "Manrope", system-ui, -apple-system, sans-serif;
+}
+
+:root[data-theme="light"] {
+  --bg: #f4f6fa;
+  --surface: #ffffff;
+  --surface-alt: #e9eef7;
+  --text: #0f172a;
+  --muted: #475569;
+  --accent: #1d4ed8;
+  --accent-soft: rgba(29, 78, 216, 0.12);
+  --border: rgba(15, 23, 42, 0.12);
+  --border-strong: rgba(15, 23, 42, 0.3);
+  --keycap-bg: #0f172a;
+  --keycap-text: #f8fafc;
+  --shadow-tinted: 0 12px 32px -12px rgba(29, 78, 216, 0.16);
+}
+
+html,
+body {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--text);
+  overflow-x: clip;
+}
+
+.font-mono-label {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  font-weight: 500;
+}
+
+/* Signature square period */
+.square-dot {
+  display: inline-block;
+  width: 0.22em;
+  height: 0.22em;
+  background-color: var(--accent);
+  margin-left: 0.12em;
+  vertical-align: baseline;
+}
+
+/* Highlight that extends past the text glyphs */
+.text-highlight {
+  background-color: var(--accent-soft);
+  color: var(--text);
+  margin-inline: -0.25em;
+  padding-inline: 0.25em;
+  padding-block: 0.05em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* Hanging opening quote mark outside text edge */
+.hanging-quote {
+  position: relative;
+  hanging-punctuation: first last;
+}
+.hanging-quote::before {
+  content: "\201C";
+  position: absolute;
+  left: -0.65em;
+  top: -0.05em;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* Crop-mark corner brackets */
+.crop-frame {
+  position: relative;
+  padding: 10px;
+}
+.crop-frame::before,
+.crop-frame::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--border-strong);
+  border-style: solid;
+  pointer-events: none;
+}
+.crop-frame::before {
+  top: 0;
+  left: 0;
+  border-width: 1.5px 0 0 1.5px;
+}
+.crop-frame::after {
+  bottom: 0;
+  right: 0;
+  border-width: 0 1.5px 1.5px 0;
+}
+
+/* Eased edge fade mask (multi-stop ease curve, not abrupt linear) */
+.eased-fade-mask {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.06) 2%,
+    rgba(0, 0, 0, 0.28) 5%,
+    rgba(0, 0, 0, 0.72) 8%,
+    black 12%,
+    black 88%,
+    rgba(0, 0, 0, 0.72) 92%,
+    rgba(0, 0, 0, 0.28) 95%,
+    rgba(0, 0, 0, 0.06) 98%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.06) 2%,
+    rgba(0, 0, 0, 0.28) 5%,
+    rgba(0, 0, 0, 0.72) 8%,
+    black 12%,
+    black 88%,
+    rgba(0, 0, 0, 0.72) 92%,
+    rgba(0, 0, 0, 0.28) 95%,
+    rgba(0, 0, 0, 0.06) 98%,
+    transparent 100%
+  );
+}
+
+/* 60fps GPU-composited marquee */
+@keyframes marquee-left {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+@keyframes marquee-right {
+  0% { transform: translate3d(-50%, 0, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+.animate-marquee-left {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-left 28s linear infinite;
+}
+.animate-marquee-right {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-right 32s linear infinite;
+}
+.marquee-wrap:hover .animate-marquee-left,
+.marquee-wrap:hover .animate-marquee-right {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+  }
+  .animate-marquee-left,
+  .animate-marquee-right {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+  }
+}
+
+/* Never remove the focus ring */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
