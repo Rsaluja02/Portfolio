@@ -64,7 +64,7 @@ export const PROJECTS = [
 		description:
 			"Engineered an automated multi-LLM pipeline querying OpenAI, Gemini, and Perplexity to benchmark brand visibility and calculate competitive Share-of-Voice scores across high-intent buyer queries. Automates response parsing, position scoring (0–100), and HTML dashboard reporting.",
 		technologies: ["Python", "REST APIs", "Multi-LLM", "OpenAI", "Gemini", "Perplexity"],
-		link: "https://github.com/Rsaluja02/aeo-sov-tracker"
+		link: "https://Rsaluja02.github.io/aeo-sov-tracker/"
 	},
 	{
 		title: "Weather App",
